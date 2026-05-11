@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Unbounded", sans-serif;
+  --font-accent: "Syne", sans-serif;
+  --color-stone-950: #0c0a09;
+  --color-stone-900: #1c1917;
+  --color-bronze: #d4a373;
+  --color-cream: #f5f2ed;
+}
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--color-stone-950);
+    color: var(--color-cream);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-display { font-family: var(--font-display); }
+.font-accent { font-family: var(--font-accent); }
+
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.03);
+  background-blend-mode: overlay;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.1),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  pointer-events: none;
+}
+
+/* Section Cut-out Effect */
+.section-cutout {
+  mask-image: radial-gradient(circle at 50% 100%, transparent 120px, black 121px);
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 120px, black 121px);
+}
+
+.section-cutout-top {
+  mask-image: radial-gradient(circle at 50% 0%, transparent 120px, black 121px);
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, transparent 120px, black 121px);
+}
+
+/* High Gloss Utility */
+.high-gloss {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+}
